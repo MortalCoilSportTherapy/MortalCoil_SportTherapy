@@ -278,14 +278,25 @@ document.getElementById("feedbackForm").addEventListener("submit", async functio
   }
 });
 </script>
+
 <section id="reviews">
-  <div class="eyebrow">Client Reviews</div>
+  <div class="eyebrow">CLIENT FEEDBACK</div>
   <h2>What My Clients Say</h2>
+  <p class="muted">
+    Honest feedback from clients who have experienced MortalCoil Sport Therapy.
+    All reviews are checked before being published.
+  </p>
+
+  <a href="#feedback"
+     style="display:inline-block; margin:15px 0 25px; padding:13px 24px; background:#c9ff2f; color:#090909; text-decoration:none; font-weight:800; border-radius:6px;">
+    LEAVE A REVIEW
+  </a>
 
   <div id="reviewsList">
     <p class="muted">Loading reviews...</p>
   </div>
 </section>
+
 
 <script>
 async function loadReviews() {
