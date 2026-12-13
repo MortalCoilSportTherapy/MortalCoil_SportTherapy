@@ -84,122 +84,203 @@ footer{padding:35px 8%;color:#777;border-top:1px solid var(--line);font-size:14p
 </section>
 
 
+
 <section class="booking" id="booking">
-  <div class="eyebrow">Appointments</div>
-  <h2>Book a Treatment</h2>
-  <p class="muted">Request your preferred appointment below. Your booking is not confirmed until I contact you.</p>
+<style>
+.booking .booking-panel{max-width:820px;margin:22px 0;background:#141414;border:1px solid #292929;border-radius:14px;padding:24px}
+.booking .booking-step{color:var(--accent);font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.booking .session-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
+.booking .session-option{cursor:pointer}
+.booking .session-option input{position:absolute;opacity:0}
+.booking .session-option span{display:block;text-align:center;background:#090909;border:1px solid #444;border-radius:10px;padding:15px 5px;font-weight:800}
+.booking .session-option strong{display:block;color:var(--accent);font-size:25px}
+.booking .session-option input:checked+span{border:2px solid var(--accent);background:#1b2109}
+.booking .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.booking .booking-field{display:block;margin:0 0 16px;font-weight:700}
+.booking .booking-field input,.booking .booking-field select,.booking .booking-field textarea{display:block;width:100%;margin-top:7px;padding:13px;background:#090909;color:#fff;border:1px solid #444;border-radius:7px;font:inherit}
+.booking .booking-summary{border:1px solid #444;background:#090909;border-radius:10px;padding:17px;margin:18px 0}
+.booking .summary-line{display:flex;justify-content:space-between;gap:16px;padding:5px 0;color:#ccc}
+.booking .summary-line strong{color:#fff;text-align:right}
+.booking .summary-total{border-top:1px solid #444;margin-top:8px;padding-top:12px;font-size:19px}
+.booking .summary-total strong,.booking .hours-list strong{color:var(--accent)}
+.booking .booking-note{background:#1b2109;border:1px solid #46521d;border-radius:9px;padding:14px;color:#e8f5c6;margin-top:14px}
+.booking .hours-list{display:grid;grid-template-columns:1fr auto;gap:5px 18px;max-width:420px}
+@media(max-width:600px){.booking .booking-panel{padding:17px}.booking .session-options{gap:7px}.booking .session-option span{padding:12px 3px;font-size:13px}.booking .session-option strong{font-size:22px}.booking .field-grid{grid-template-columns:1fr}}
+</style>
 
-  <div class="card" style="max-width:650px;margin:20px 0">
-    <h3>Mobile Home Visits</h3>
-    <p>All appointments take place in your home. Please ensure there is enough clear space for my massage table and safe access around it.</p>
-    <p>Wirral appointments are welcome. Visits outside the Wirral may incur a £5–£10 travel fee, confirmed before booking.</p>
-    <h3>Appointment Hours</h3>
-    <p>Monday: 9am–10pm<br>
-    Tuesday: 9am–5pm<br>
-    Wednesday: 9am–10pm<br>
-    Thursday: 9am–5pm<br>
-    Friday: 9am–10pm<br>
-    Saturday & Sunday: Closed</p>
-    <p class="muted">Latest appointment starts depend on treatment length. 90-minute sessions must start earlier to fit within the stated hours.</p>
-  </div>
+<div class="eyebrow">Appointments</div>
+<h2>Your Recovery Starts Here.</h2>
+<p class="muted">Professional sports massage treatments, delivered to your home. Choose your session and preferred appointment below.</p>
+<div class="eyebrow">Home visits only</div>
 
-  <form id="bookingForm" action="https://formspree.io/f/xppwznrl" method="POST" style="max-width:650px;margin-top:30px">
-    <label for="name">Your Name</label>
-    <input id="name" name="name" type="text" autocomplete="name" required style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px">
+<form id="bookingForm" action="https://formspree.io/f/xppwznrl" method="POST">
 
-    <label for="email">Email Address</label>
-    <input id="email" name="email" type="email" autocomplete="email" required style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px">
+<div class="booking-panel">
+<div class="booking-step">1. Book Your Appointment</div>
+<h3>Choose your session and preferred appointment time.</h3>
+<div class="booking-step">Select your session</div>
 
-    <label for="phone">Phone Number</label>
-    <input id="phone" name="phone" type="tel" autocomplete="tel" required style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px">
+<div class="session-options">
+<label class="session-option"><input type="radio" name="session_choice" value="30 Minutes — £35" data-duration="30" data-price="35" required><span>30 minutes<strong>£35</strong></span></label>
+<label class="session-option"><input type="radio" name="session_choice" value="60 Minutes — £55" data-duration="60" data-price="55"><span>60 minutes<strong>£55</strong></span></label>
+<label class="session-option"><input type="radio" name="session_choice" value="90 Minutes — £80" data-duration="90" data-price="80"><span>90 minutes<strong>£80</strong></span></label>
+</div>
 
-    <label for="postcode">Home Visit Postcode</label>
-    <input id="postcode" name="postcode" type="text" autocomplete="postal-code" required placeholder="e.g. CH1 2AB" style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px">
+<label class="booking-field" for="treatment">Treatment type
+<select id="treatment" name="treatment" required>
+<option value="">Choose your treatment</option>
+<option>Sports massage</option>
+<option>Deep tissue massage</option>
+<option>Recovery massage</option>
+<option>Targeted muscle treatment</option>
+<option>Not sure — discuss with therapist</option>
+</select>
+</label>
 
-    <label for="treatment">Choose Your Session</label>
-    <select id="treatment" name="treatment" required style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px">
-      <option value="">Select a session</option>
-      <option value="30 Minutes - £35">30 Minutes — £35</option>
-      <option value="60 Minutes - £55">60 Minutes — £55</option>
-      <option value="90 Minutes - £80">90 Minutes — £80</option>
-      <option value="Other treatment - price on enquiry">Other Treatment — Price on enquiry</option>
-    </select>
+<div class="booking-step">Preferred appointment</div>
+<div class="field-grid">
+<label class="booking-field" for="date">Choose a date
+<input id="date" name="preferred_date" type="date" required>
+</label>
+<label class="booking-field" for="time">Available start times
+<select id="time" name="preferred_time" required><option value="">Choose your session and date first</option></select>
+</label>
+</div>
+<p class="muted" id="timeHelp">Choose a session and date to see suitable start times.</p>
 
-    <label for="date">Preferred Date</label>
-    <input id="date" name="preferred_date" type="date" required style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px">
+<div class="booking-summary" aria-live="polite">
+<div class="booking-step">Your appointment summary</div>
+<div class="summary-line"><span>Session</span><strong id="summarySession">Not selected</strong></div>
+<div class="summary-line"><span>Treatment</span><strong id="summaryTreatment">Not selected</strong></div>
+<div class="summary-line"><span>Preferred date</span><strong id="summaryDate">Not selected</strong></div>
+<div class="summary-line"><span>Start time</span><strong id="summaryTime">Not selected</strong></div>
+<div class="summary-line summary-total"><span>Treatment price</span><strong id="summaryPrice">£—</strong></div>
+</div>
 
-    <label for="time">Preferred Start Time</label>
-    <select id="time" name="preferred_time" required style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px">
-      <option value="">Choose your date and session first</option>
-    </select>
+<div class="booking-note">Appointment requests are not confirmed until I contact you to check availability. Any travel fee will be discussed before confirmation.</div>
+</div>
 
-    <label for="message">Anything else you'd like me to know?</label>
-    <textarea id="message" name="message" rows="4" placeholder="Please do not include medical or sensitive health information here. Complete the separate consultation form instead." style="width:100%;padding:14px;margin-bottom:18px;background:#141414;color:#fff;border:1px solid #444;border-radius:6px"></textarea>
+<div class="booking-panel">
+<div class="booking-step">2. Your Details</div>
+<h3>Tell me how to contact you.</h3>
+<div class="field-grid">
+<label class="booking-field" for="name">Full name<input id="name" name="name" type="text" autocomplete="name" required></label>
+<label class="booking-field" for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required></label>
+<label class="booking-field" for="phone">Contact number<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+<label class="booking-field" for="postcode">Home visit address / postcode<input id="postcode" name="postcode" type="text" autocomplete="street-address" required></label>
+</div>
+<label class="booking-field" for="message">Anything else you'd like me to know?
+<textarea id="message" name="message" rows="3" placeholder="Please make sure there is enough clear space for my massage table. Do not include medical or sensitive health information here."></textarea>
+</label>
+</div>
 
-    <input type="hidden" name="_subject" value="New MortalCoil Sport Therapy Booking Request">
+<div class="booking-panel">
+<div class="booking-step">3. Client Consultation</div>
+<h3>Complete your confidential consultation.</h3>
+<p class="muted">Please complete your separate consultation form before your appointment. This includes your health information and consent.</p>
+<a class="btn" href="https://tally.so/r/laNA0B" target="_blank" rel="noopener">COMPLETE TALLY CONSULTATION FORM</a>
+<div class="booking-note">Your medical and consent information stays in the separate Tally form, not in this booking request.</div>
+</div>
 
-    <button class="btn" type="submit" style="border:0;cursor:pointer">REQUEST APPOINTMENT</button>
-  </form>
+<input type="hidden" name="_subject" value="New MortalCoil Sport Therapy Booking Request">
 
-  <div id="bookingMessage" style="display:none;margin-top:25px;padding:18px;border:1px solid #444;border-radius:8px;background:#141414">
-    <strong>Thank you!</strong><br>
-    Your request has been sent. I'll contact you to confirm your appointment.
-  </div>
+<div class="booking-panel">
+<div class="booking-step">4. Booking Confirmation</div>
+<p class="muted">Your request will be sent to MortalCoil. I'll check availability and contact you to confirm your appointment.</p>
+<button class="btn" type="submit" style="border:0;cursor:pointer">REQUEST APPOINTMENT</button>
+<div id="bookingMessage" style="display:none;margin-top:20px;padding:16px;border:1px solid #46521d;border-radius:8px;background:#1b2109">
+<strong>Thank you!</strong><br>Your request has been sent. I'll contact you to confirm your appointment.
+</div>
+</div>
+</form>
 
-  <div class="card" style="max-width:650px;margin-top:25px">
-    <h3>Client Consultation Form</h3>
-    <p>Please complete your confidential consultation form before your treatment.</p>
-    <a class="btn" href="https://tally.so/r/laNA0B" target="_blank" rel="noopener">COMPLETE CONSULTATION FORM</a>
-  </div>
-
-  <p style="margin-top:25px">Prefer Instagram? <a class="instagram" href="https://www.instagram.com/mortalcoil_sporttherapy/" target="_blank" rel="noopener">@mortalcoil_sporttherapy</a></p>
+<div class="booking-panel">
+<div class="booking-step">Opening Hours</div>
+<div class="hours-list">
+<span>Monday</span><strong>9am – 10pm</strong>
+<span>Tuesday</span><strong>9am – 5pm</strong>
+<span>Wednesday</span><strong>9am – 10pm</strong>
+<span>Thursday</span><strong>9am – 5pm</strong>
+<span>Friday</span><strong>9am – 10pm</strong>
+<span>Saturday</span><strong>Closed</strong>
+<span>Sunday</span><strong>Closed</strong>
+</div>
+<h3 style="margin-top:22px">Booking rules</h3>
+<ul>
+<li>30 minutes: £35</li>
+<li>60 minutes: £55</li>
+<li>90 minutes: £80</li>
+<li>Weekends are closed.</li>
+<li>All appointments are home visits. Please allow enough space for the massage table.</li>
+<li>Visits outside the Wirral may incur a £5–£10 travel fee, confirmed before booking.</li>
+</ul>
+<p class="muted">Instagram: <a class="instagram" href="https://www.instagram.com/mortalcoil_sporttherapy/" target="_blank" rel="noopener">@mortalcoil_sporttherapy</a></p>
+</div>
 </section>
 
 <script>
-(function() {
-  const dateInput = document.getElementById("date");
-  const treatment = document.getElementById("treatment");
-  const timeSelect = document.getElementById("time");
+(function(){
+const dateInput=document.getElementById("date");
+const treatment=document.getElementById("treatment");
+const timeSelect=document.getElementById("time");
+const radios=Array.from(document.querySelectorAll('input[name="session_choice"]'));
+const todayDate=new Date();
+const today=new Date(todayDate.getTime()-todayDate.getTimezoneOffset()*60000).toISOString().split("T")[0];
+dateInput.min=today;
 
-  const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
-  dateInput.min = localToday;
+function chosen(){return radios.find(x=>x.checked)||null}
 
-  function updateTimes() {
-    timeSelect.innerHTML = "";
-    const date = dateInput.value;
-    const duration = treatment.value.includes("90 Minutes") ? 90 :
-                     treatment.value.includes("30 Minutes") ? 30 : 60;
+function summary(){
+const x=chosen();
+document.getElementById("summarySession").textContent=x?x.value:"Not selected";
+document.getElementById("summaryTreatment").textContent=treatment.value||"Not selected";
+document.getElementById("summaryDate").textContent=dateInput.value||"Not selected";
+document.getElementById("summaryTime").textContent=timeSelect.value||"Not selected";
+document.getElementById("summaryPrice").textContent=x?"£"+x.dataset.price:"£—";
+}
 
-    if (!date) {
-      timeSelect.add(new Option("Choose your date first", ""));
-      return;
-    }
+function updateTimes(){
+timeSelect.innerHTML="";
+const x=chosen();
+const date=dateInput.value;
+if(!x||!date){
+timeSelect.add(new Option("Choose your session and date first",""));
+summary();
+return;
+}
+const day=new Date(date+"T12:00:00").getDay();
+if(day===0||day===6){
+dateInput.value="";
+timeSelect.add(new Option("Weekends are closed — choose a weekday",""));
+document.getElementById("timeHelp").textContent="Please choose a weekday.";
+summary();
+return;
+}
+const duration=Number(x.dataset.duration);
+const closing=(day===2||day===4)?17:22;
+const latest=closing*60-duration;
+const now=new Date();
+const current=now.getHours()*60+now.getMinutes();
+const start=date===today?Math.max(540,Math.ceil(current/30)*30):540;
+timeSelect.add(new Option("Choose a start time",""));
+for(let mins=start;mins<=latest;mins+=30){
+const hour=Math.floor(mins/60);
+const minute=mins%60;
+const label=(hour%12||12)+(minute?":30":"")+(hour>=12?"pm":"am");
+timeSelect.add(new Option(label,label));
+}
+if(timeSelect.options.length===1){
+timeSelect.innerHTML="";
+timeSelect.add(new Option("No suitable times left — choose another date",""));
+}
+document.getElementById("timeHelp").textContent="Times are appointment requests only and will be confirmed by MortalCoil.";
+summary();
+}
 
-    const day = new Date(date + "T12:00:00").getDay();
-    if (day === 0 || day === 6) {
-      dateInput.value = "";
-      timeSelect.add(new Option("Weekends are closed — choose a weekday", ""));
-      return;
-    }
-
-    const closing = (day === 2 || day === 4) ? 17 : 22;
-    const latestStart = duration === 90 ? closing * 60 - 90 : closing * 60;
-    const start = 9 * 60;
-
-    timeSelect.add(new Option("Choose a start time", ""));
-    for (let mins = start; mins <= latestStart; mins += 30) {
-      const hour = Math.floor(mins / 60);
-      const minute = mins % 60;
-      const suffix = hour >= 12 ? "pm" : "am";
-      const displayHour = hour % 12 || 12;
-      const label = displayHour + (minute ? ":30" : "") + suffix;
-      timeSelect.add(new Option(label, label));
-    }
-  }
-
-  dateInput.addEventListener("change", updateTimes);
-  treatment.addEventListener("change", updateTimes);
+radios.forEach(x=>x.addEventListener("change",updateTimes));
+dateInput.addEventListener("change",updateTimes);
+treatment.addEventListener("change",summary);
+timeSelect.addEventListener("change",summary);
 })();
 </script>
 
